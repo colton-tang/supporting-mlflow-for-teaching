@@ -39,10 +39,12 @@ def write_artifacts(
     reports = directory / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / "summary.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    if len(class_names) != len(matrix):
+        raise ValueError("Confusion-matrix rows must match the supplied class names.")
     with (reports / "confusion_matrix.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(["actual/predicted", *class_names])
-        for class_name, row in zip(class_names, matrix, strict=True):
+        for class_name, row in zip(class_names, matrix):
             writer.writerow([class_name, *row])
 
 
@@ -97,7 +99,7 @@ def main() -> None:
         matrix = confusion_matrix(y_test, predictions).tolist()
         artifact_directory = Path(".mlflow_artifacts") / run.info.run_id
         write_artifacts(artifact_directory, report, matrix, list(wine.target_names))
-        mlflow.log_artifacts(str(artifact_directory), artifact_path="reports")
+        mlflow.log_artifacts(str(artifact_directory / "reports"), artifact_path="reports")
         mlflow.sklearn.log_model(pipeline, name="model", input_example=x_test[:3])
 
         print(f"Run ID: {run.info.run_id}")
@@ -109,4 +111,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
