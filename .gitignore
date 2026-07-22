@@ -1,3 +1,11 @@
 .DS_Store
 work/
 outputs/~$*.pptx
+starter-kit/.venv/
+starter-kit/mlflow.db
+starter-kit/mlflow.db-shm
+starter-kit/mlflow.db-wal
+starter-kit/mlruns/
+starter-kit/.mlflow_artifacts/
+starter-kit/.env
+__pycache__/
