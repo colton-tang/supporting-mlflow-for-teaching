@@ -17,7 +17,7 @@ The central habit is simple: **every claimed result should be traceable to a run
 
 - `starter-kit/` — a runnable, dependency-light scikit-learn example that logs a baseline model to MLflow.
 - `docs/` — a short learning path, workshop, team guidance, submission expectations, and support materials.
-- `outputs/` — the accompanying interview presentation.
+- `outputs/` — the accompanying interview presentation, updated to show the actual student learning kit.
 
 ## Try the starter kit locally
 
@@ -58,6 +58,10 @@ The starter code deliberately uses only a small configuration contract:
 | `LEARNER_ID` | Opaque individual or team identifier | `team-042` |
 
 The helper converts these values into one experiment name and standard tags. It never needs a hard-coded credential or a personally identifying tag, and the example disables recording process environment variables in logged models unless the course/platform explicitly overrides that setting.
+
+## Presentation
+
+- [Updated interview deck](outputs/supporting-mlflow-for-teaching-learning-kit.pptx) — five-slide, 10-minute presentation with speaker notes; includes the quickstart, workshop, starter project, and support materials described above.
 
 ## Why this kit uses MLflow Tracking
 
